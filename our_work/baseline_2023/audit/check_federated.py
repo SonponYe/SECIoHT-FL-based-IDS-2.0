@@ -51,8 +51,8 @@ def main() -> int:
     rec("honest: 36 inputs with 'Temp' and 'Dport' in feature_names", len(d_h["feature_names"]) == 36 and "Temp" in d_h["feature_names"] and "Dport" in d_h["feature_names"], "")
 
     # ---- federation mechanics
-    rec("a fresh client optimizer is built for every client in every round (clients x rounds x local epochs)",
-        all(w["client_optimizer_builds"] == w["n_clients"] * w["rounds"] * w["local_epochs"] for w in rows),
+    rec("a fresh client optimizer is built for every client in every round (clients x rounds; kept across that round's local epochs)",
+        all(w["client_optimizer_builds"] == w["n_clients"] * w["rounds"] for w in rows),
         f"e.g. 15 clients -> {by[('honest', 15, 0)]['row']['client_optimizer_builds']}")
     rec("every round sees every client's rows once: examples per round = balanced training rows",
         all(w["examples_per_round"] == sum(w["client_sizes"]) for w in rows), "")

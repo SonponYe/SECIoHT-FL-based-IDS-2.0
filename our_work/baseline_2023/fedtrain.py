@@ -3,8 +3,9 @@
 It mirrors what TensorFlow Federated's `build_federated_averaging_process` does in the authors' notebook:
 
   every round   1. broadcast the global weights to every client
-                2. each client trains `LOCAL_EPOCHS` (=1) epoch on its own balanced rows, batch 1024, with a FRESH
-                   Adam(lr 0.01, eps 1e-7) (TFF builds the client optimizer anew each round)
+                2. each client trains `local_epochs` (=1 by default) epoch(s) on its own balanced rows, batch 1024, with a
+                   FRESH Adam(lr 0.01, eps 1e-7) built once per client per round and kept across that round's local
+                   epochs (TFF builds the client optimizer anew each round)
                 3. clients return weight DELTAS (client - global), averaged WEIGHTED BY NUMBER OF EXAMPLES
                 4. the server treats -(average delta) as the gradient and applies ONE step of its own persistent
                    Adam(lr 0.05, eps 1e-7)
@@ -55,9 +56,15 @@ def _bce(y, p) -> float:
     return float(-(y * np.log(p) + (1 - y) * np.log(1 - p)).mean())
 
 
-def client_epoch(model: nn.Module, X: torch.Tensor, y: torch.Tensor, gen: torch.Generator) -> tuple[float, int]:
-    """One local epoch with a FRESH Adam, batches of 1024 (the last batch may be smaller; nothing is dropped)."""
-    opt = torch.optim.Adam(model.parameters(), lr=CLIENT_LR, eps=ADAM_EPS)
+def make_client_optimizer(model: nn.Module) -> torch.optim.Optimizer:
+    """TFF builds ONE new client optimizer per client per round; its state (Adam moments) then persists across that
+    round's local epochs.  Call this once per client per round."""
+    return torch.optim.Adam(model.parameters(), lr=CLIENT_LR, eps=ADAM_EPS)
+
+
+def client_epoch(model: nn.Module, opt: torch.optim.Optimizer, X: torch.Tensor, y: torch.Tensor,
+                 gen: torch.Generator) -> tuple[float, int]:
+    """One local epoch with the given optimizer, batches of 1024 (the last batch may be smaller; nothing is dropped)."""
     crit, n = nn.BCEWithLogitsLoss(), len(y)
     model.train()
     perm, total, batches = torch.randperm(n, generator=gen), 0.0, 0
@@ -107,9 +114,11 @@ def _federated_train(clients, X_val, y_val, *, seed, rounds, local_epochs) -> di
         for ci, (X, y) in enumerate(data):
             local.load_state_dict(gstate)
             gen = torch.Generator().manual_seed(seed * 1_000_003 + rnd * 1_009 + ci)
+            opt = make_client_optimizer(local)                                           # once per client per ROUND
+            client_opts += 1
             for _ in range(local_epochs):
-                ls, nb = client_epoch(local, X, y, gen)
-                loss_sum, batches, client_opts = loss_sum + ls, batches + nb, client_opts + 1
+                ls, nb = client_epoch(local, opt, X, y, gen)
+                loss_sum, batches = loss_sum + ls, batches + nb
             w = sizes[ci] / total_n                                                      # weight by number of examples
             for k, v in local.state_dict().items():
                 avg_delta[k] += w * (v.detach() - gstate[k])
@@ -123,7 +132,7 @@ def _federated_train(clients, X_val, y_val, *, seed, rounds, local_epochs) -> di
         pv = predict_proba_2023(gmodel, X_val)
         m = metrics(y_val, pv, 0.5)
         auc = float(roc_auc_score(y_val, pv))
-        for k, v in (("train_loss", loss_sum / total_n), ("examples", int(total_n) * local_epochs), ("batches", batches),
+        for k, v in (("train_loss", loss_sum / (total_n * local_epochs)), ("examples", int(total_n) * local_epochs), ("batches", batches),
                      ("val_loss", _bce(y_val, pv)), ("val_auc", auc), ("val_acc", m["acc"]), ("val_prec", m["prec"]), ("val_rec", m["rec"])):
             hist[k].append(v)
         if auc > best_auc:
@@ -137,9 +146,9 @@ def _federated_train(clients, X_val, y_val, *, seed, rounds, local_epochs) -> di
 
 
 # ------------------------------------------------------------------------------------------------ the grid
-def run_one(mode: str, n_clients: int, seed: int) -> dict:
+def run_one(mode: str, n_clients: int, seed: int, local_epochs: int = LOCAL_EPOCHS) -> dict:
     d = build(mode, n_clients, seed=seed)
-    fit = federated_train(d["clients"], d["X_val"], d["y_val"], seed=seed)
+    fit = federated_train(d["clients"], d["X_val"], d["y_val"], seed=seed, local_epochs=local_epochs)
     h, y_val = fit["history"], d["y_val"]
     m_final = {k: h[k][-1] for k in ("val_loss", "val_auc", "val_acc", "val_prec", "val_rec")}
     row = {"track": TRACK, "stage": STAGE, "group": "Federated (no DP)", "model": "DNN 2023 FedAvg + server Adam", "protocol": mode,
