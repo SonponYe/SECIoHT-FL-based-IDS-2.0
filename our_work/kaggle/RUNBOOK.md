@@ -11,7 +11,7 @@ We are testing whether we can beat the published paper's results (93.2% accuracy
 
 Every experiment runs under two data setups called **protocols**: `paper` (copies the way we think the paper prepared its data) and `honest` (our leak-free version). You do not need to understand them to run the notebooks.
 
-**Your job:** run 8 Kaggle notebooks in the right order, download one zip file from each, and merge them into one final comparison table. Total compute is roughly 15-25 hours, but it runs in the background and you do not need to keep the browser open.
+**Your job:** run 7 Kaggle notebooks (`00` to `06`) in the right order (notebook `07_baseline_2023` is SUPERSEDED: do not run it), download one zip file from each, and merge them into one final comparison table. Total compute is roughly 15-25 hours, but it runs in the background and you do not need to keep the browser open.
 
 ## 2. Before you start (one-time setup)
 
@@ -33,7 +33,7 @@ Every experiment runs under two data setups called **protocols**: `paper` (copie
 | **C** | `04_moe_dp_honest` | Track MoE with privacy, honest data | 3-5 h | step D |
 | **C** | `05_moe_dp_paper` | Track MoE with privacy, paper data | 3-5 h | step D |
 | **C** | `06_moe_noniid_dp` | Track MoE, uneven hospitals, with privacy | 1-2 h | step D |
-| **C** | `07_baseline_2023` | Reconstruct the 2023 paper's DNN-FL (does not need the recipe; can run any time) | 1-2 h | step D |
+| - | `07_baseline_2023` | **SUPERSEDED - do not run, do not merge its zip.** The 2023 baseline is now rebuilt locally (`our_work/baseline_2023/`, see its README) | - | - |
 | **D** | *(you)* | Merge all zips and build the final table | 10 min | done |
 
 Times are rough guesses. **Notebooks in step C can run at the same time** (if Kaggle lets you start several), in any order. **Step A must be completely finished and step B done before you start any notebook in step C.**
@@ -87,9 +87,9 @@ The other six notebooks read a file called `best_recipe.json` from GitHub. It do
 
 **Checkpoint B:** open https://github.com/SonponYe/SECIoHT-FL-based-IDS-2.0/blob/main/our_work/stages/s3_training/best_recipe.json in your browser. If you see the file, go on. If you get a 404, the push did not work - **do not start step C.**
 
-## 6. Step C - run notebooks 01 to 07
+## 6. Step C - run notebooks 01 to 06
 
-Repeat this for **each** of: `01_paper_no_dp`, `02_paper_dp`, `03_moe_no_dp`, `04_moe_dp_honest`, `05_moe_dp_paper`, `06_moe_noniid_dp`, `07_baseline_2023`.
+Repeat this for **each** of: `01_paper_no_dp`, `02_paper_dp`, `03_moe_no_dp`, `04_moe_dp_honest`, `05_moe_dp_paper`, `06_moe_noniid_dp`. (Skip `07_baseline_2023`: superseded.)
 
 1. New Notebook -> File -> Import Notebook -> upload the `.ipynb`.
 2. Sidebar: **Internet On**, **Accelerator None**.
@@ -159,7 +159,7 @@ git push origin main
 
 - [ ] A: `00_recipe` ran, zip downloaded
 - [ ] B: recipe merged, `best_recipe.json` is on GitHub (checked in the browser)
-- [ ] C: six notebooks ran, seven zips downloaded (one each)
+- [ ] C: six notebooks ran, six zips downloaded (one each)
 - [ ] D: all zips merged, `final_comparison.md` created
 - [ ] Results pushed (or sent to Sonpon)
 - [ ] Report of any problems sent

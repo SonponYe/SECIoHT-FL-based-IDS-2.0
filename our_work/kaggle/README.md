@@ -1,6 +1,6 @@
 # Running the experiments on Kaggle
 
-Eight ready-made notebooks. Each one clones this (public) repo, installs `opacus imbalanced-learn scipy`, runs its stages with **one process per seed**, and zips the results.
+Eight notebooks are in this folder; seven are current (`00`-`06`) and `07_baseline_2023` is **superseded** (see its row). Each one clones this (public) repo, installs `opacus imbalanced-learn scipy`, runs its stages with **one process per seed**, and zips the results.
 
 | Notebook | What it runs | Rough time* |
 |---|---|---|
@@ -11,7 +11,7 @@ Eight ready-made notebooks. Each one clones this (public) repo, installs `opacus
 | `04_moe_dp_honest` | Track MoE: DP grid, honest protocol | 3–5 h |
 | `05_moe_dp_paper` | Track MoE: DP grid, paper protocol | 3–5 h |
 | `06_moe_noniid_dp` | Track MoE: non-IID + DP | 1–2 h |
-| `07_baseline_2023` | 2023 DNN-FL reconstruction (5/10/15 clients); independent of the recipe, can run any time | 1–2 h |
+| `07_baseline_2023` | **SUPERSEDED - do not run.** First reconstruction of the 2023 DNN-FL paper; replaced by the pipeline rebuilt from the authors' own notebook (`our_work/baseline_2023/`, which runs locally in minutes). Kept, with a banner, only as a record | - |
 
 \*Rough guesses scaled from our laptop smoke test. Check the real speed from the first notebook's logs and adjust. Kaggle sessions stop after about 12 h, so if one is too slow, re-run it with `--grid small` (edit the `run_parallel(...)` line to add `extra=("--grid", "small")`).
 
