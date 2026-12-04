@@ -63,8 +63,18 @@ NOTEBOOKS = {
     "04_moe_dp_honest": ("Track MoE with differential privacy, honest protocol (M3).", True, [(M, "dp", "honest")]),
     "05_moe_dp_paper": ("Track MoE with differential privacy, paper protocol (M3).", True, [(M, "dp", "paper")]),
     "06_moe_noniid_dp": ("Track MoE non-IID with differential privacy (M5).", True, [(M, "noniid_dp", "both")]),
-    "07_baseline_2023": ("Reconstruct the 2023 DNN-FL paper (centralised baseline + 5/10/15 clients). Independent of the recipe.", False, [
+    "07_baseline_2023": ("SUPERSEDED - do not run. First reconstruction of the 2023 DNN-FL paper (centralised baseline + 5/10/15 clients). Independent of the recipe.", False, [
         (B, "central", None), (B, "federated", None)]),
+}
+
+
+# Notebooks that must not be run any more.  They are only MARKED (a banner is added); what they run is deliberately left as it was.
+SUPERSEDED = {
+    "07_baseline_2023": ("`baseline_2023.run` is the FIRST reconstruction of the 2023 paper (random IID clients, 50/50 balancing, one global scaler). "
+                         "It has been replaced by the pipeline rebuilt from the authors' own notebook: `baseline_2023/pipeline.py` (data, 3 modes), "
+                         "`fl2023.py` (central), `fedtrain.py` (federated) and `evaluate.py` (pre-registered evaluation). Those run locally in a few minutes. "
+                         "**Do not run this notebook and do not merge its zip**: its numbers are not comparable with the rebuilt baseline. "
+                         "See `our_work/baseline_2023/README.md` (sections 7-8) and `docs/04-baseline-2023-methodology.md`."),
 }
 
 
@@ -79,6 +89,8 @@ for name, (desc, needs_recipe, steps) in NOTEBOOKS.items():
     cells = [cell("markdown", f"# {name}\n\n{desc}\n\nSettings (right sidebar): **Internet = On**, Accelerator = **None** (CPU). "
                               "Then *Save Version -> Save & Run All (Commit)* so it runs in the background."),
              cell("code", SETUP)]
+    if name in SUPERSEDED:
+        cells.insert(0, cell("markdown", "# SUPERSEDED - DO NOT RUN\n\n" + SUPERSEDED[name]))
     if needs_recipe:
         cells.append(cell("code", NEED_RECIPE))
     cells.append(cell("code", HELPER))
