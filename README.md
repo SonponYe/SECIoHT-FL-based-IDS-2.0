@@ -30,54 +30,61 @@ The WUSTL CSV (3.9 MB) is tracked in the repo at `our_work/data/`. ECU-IoHT is n
 our_work/
   stages/        shared building blocks, one folder per pipeline stage, in order:
                  s1_preprocessing -> s2_models -> s3_training -> s4_federated -> s5_privacy -> s6_evaluation
-  baseline_2023/ approach: reconstruct the 2023 DNN-FL paper (its own preprocessing / model / loss / aggregation)
+  baseline_2023/ approach: the 2023 DNN-FL paper rebuilt from the authors' own notebook (data pipeline, model, federated loop, evaluation; steps 1-9)
   paper_2025/    approach: improve the 2025 paper's own models (optimizer, threshold, DP, gradient boosting)
   moe/           approach: Mixture-of-Experts + domain-aware aggregation (model.py, aggregation.py)
   compare/       merges all approaches into one final table
-  notebooks/     00_original_replication.ipynb (class notebook, Stages 1-6) and 01_pipeline.ipynb (calls the stage blocks)
-  kaggle/        ready-made Kaggle notebooks + runbook for long runs
+  notebooks/     00_original_replication.ipynb (class notebook, Stages 1-6), 01_pipeline.ipynb (calls the stage blocks),
+                 02-05 (the 2023 baseline: data pipeline, central DNN, federated training, evaluation)
+  kaggle/        ready-made Kaggle notebooks + runbook for long runs (notebook 07 is superseded)
   data/          WUSTL-EHMS-2020 CSV
-  archive/       old exploratory runs
-docs/            methodology notes for Stages 1-4
-references/      papers, replication-audit deck, MoE design document (PDFs are not committed)
+docs/            methodology notes: 01-03 the original replication (Stages 1-4), 04 the 2023 baseline and its evaluation (steps 1-9)
 streamlit_app/   the demo app (not yet updated with the new results)
 ```
 
-**Design rule:** every approach's `run.py` is a thin list of calls into `stages/`. To change how something works, edit that one block; never the notebook or the run script. Full map and a "how to change X" table: [`our_work/README.md`](our_work/README.md).
+Two local working folders are **not part of the repository**: `references/` (the two papers, the replication-audit deck, the MoE design document, the authors' 2023 notebook) and `our_work/archive/` (the first exploratory MoE/DP runs, superseded by `moe/` and `paper_2025/`). Documents cite files in `references/`; those exist on the authors' machines only.
+
+**Design rule:** the `paper_2025` and `moe` approaches' `run.py` is a thin list of calls into `stages/` (`baseline_2023` has its own step modules and uses `stages/` only for metrics and reporting). To change how something works, edit that one block; never the notebook or the run script. Full map and a "how to change X" table: [`our_work/README.md`](our_work/README.md).
 
 ## Project status
 
 ### Done
 
-1. **Original replication** of the 2025 paper (Stages 1-6 in `our_work/notebooks/00_original_replication.ipynb`, methodology in `docs/`).
-2. **Replication audit** (`references/SECIoHT_FL_Replication_Audit.pptx`). Its main points: the published notebook's settings differ from the paper's text (local epochs 100 vs 1, clip 1e-4 vs 1.0, 2 clients, undersampling vs oversampling, 26 vs 36 features); its test sets (21,814-27,297 rows, one ~89 % attack) are larger than the public data (16,318 rows) and come from a private file; 93.2 % accuracy is only 3.8 points above the 89.4 % majority baseline; the reported epsilon needs independent verification. The audit stresses these are reproducibility findings, not allegations.
-3. **Read the 2023 DNN-FL paper** and reconstructed it as `baseline_2023/` (breakdown of what it states and omits: [`baseline_2023/README.md`](our_work/baseline_2023/README.md)). Implemented and smoke-tested; **the full 5/10/15-client run has not been executed yet.**
-4. **Accuracy experiments, 3 seeds, both protocols, on Kaggle:** `paper_2025` (stages P0-P7) and `moe` (M1-M5) are complete; results are in each folder's `results/` and merged in [`our_work/compare/final_comparison.md`](our_work/compare/final_comparison.md).
-5. **Restructure** into `stages/` blocks + approach folders + one pipeline notebook. Checked: the refactored code reproduces the previous numbers exactly, and the notebook executes end to end.
-6. **Honest evaluation**: a leak-free protocol (`honest`), validation-only threshold tuning, macro-F1 and normal-class recall reported next to accuracy and F1.
+1. **Original replication** of the 2025 paper (Stages 1-6 in `our_work/notebooks/00_original_replication.ipynb`, methodology in `docs/01-03`).
+2. **Replication audit** (`references/SECIoHT_FL_Replication_Audit.pptx`, local). Its main points: the published 2025 notebook's settings differ from the paper's text (local epochs 100 vs 1, clip 1e-4 vs 1.0, 2 clients, undersampling vs oversampling, 26 vs 36 features); its test sets (21,814-27,297 rows, one ~89 % attack) are larger than the public data (16,318 rows) and come from a private file; 93.2 % accuracy is only 3.8 points above the 89.4 % majority baseline; the reported epsilon needs independent verification. The audit stresses these are reproducibility findings, not allegations.
+3. **The 2023 DNN-FL paper rebuilt from the authors' own notebook** (steps 1-6, `baseline_2023/pipeline.py`): three modes - `as_published` (their pipeline, column bug included), `as_published_fixed`, and our leak-free `honest`. 87 checks reproduce the notebook's printed numbers. Two things the rebuild showed: a pandas line silently drops temperature and feeds the row position to the model, and `Dport` (the column the authors removed) is constant, so the paper's 36 vs the authors' 35 features is cosmetic.
+4. **The 2023 DNN trained and evaluated** (steps 7-9): centrally, then federated (FedAvg + server Adam, 5/10/15 clients, 1/3/5 local epochs, 3 seeds). Step 9 is **pre-registered** in code: it trains on validation data only, writes down the decisions (primary = best-validation-AUC round; headline local epochs chosen by validation AUC), and only then scores the held-out test set, once per run. 30 checks.
+5. **Threshold sensitivity** (post-hoc, clearly labelled): extending the tuning grid to 0.999 changes the headline F1 by +0.011 ± 0.018 (within noise). It is not a result.
+6. **The DP "recall plateau" explained** (`paper_2025/per_attack_dp.py`): see below.
+7. **Accuracy experiments, 3 seeds, both protocols, on Kaggle:** `paper_2025` (stages P0-P7) and `moe` (M1-M5) are complete; results are in each folder's `results/` and merged in [`our_work/compare/final_comparison.md`](our_work/compare/final_comparison.md).
+8. **Restructure** into `stages/` blocks + approach folders + notebooks. Checked: the refactored code reproduced the previous numbers exactly.
+9. **Honest evaluation** throughout: a leak-free protocol (`honest`), validation-only threshold tuning, macro-F1, normal-class recall and per-attack-type recall reported next to accuracy and F1.
 
-### What we found (honest protocol, 3 seeds)
+### What we found (honest protocol, 3 seeds, held-out test set)
 
-* The notebook's training recipe (plain SGD + SMOTE) is weak: moving to momentum/Adam, class weights or SMOTE-on-train, and a validation-tuned threshold lifts attack-class F1 from 0.64 to 0.75.
-* The **MoE** adds about +0.03 F1 centrally and +0.04 federated over the DNN, with no reliable advantage under differential privacy. Domain-aware aggregation gave no gain over plain FedAvg.
+* The notebook's training recipe (plain SGD + SMOTE) is weak: momentum/Adam, class weights or SMOTE-on-train, and a validation-tuned threshold lift attack-class F1 from 0.64 to 0.75.
+* The 2023 DNN reaches F1 **0.721 ± 0.013 centrally** and **0.687 ± 0.021 federated** (headline, 5 local epochs; 0.698 ± 0.017 at the authors' 1 local epoch). Federation costs about 0.03 F1, mostly precision. Rebuilt in the authors' own protocol, accuracy and precision are in range of their Table III at 15 and 5 clients, but recall is not matched and the seed-to-seed spread is large.
+* **Spoofing is the weak point in every model.** Data Alteration is caught at about 99 %; Spoofing at 31-46 % (central 43 %).
+* **DP recall plateau explained.** In the `paper_2025` DP runs overall recall sits at 0.514-0.519 for every epsilon (0.43 to 24.5). That is *all of Data Alteration and almost none of Spoofing* (99-100 % vs 0.5-1.3 %; 210/409 = 0.5134). Privacy noise removes essentially all Spoofing detection, and even epsilon 24.5 does not restore it. With the paper's clip of 1e-4 the model cannot learn at all.
+* The **MoE** adds about +0.03 F1 centrally and +0.04 federated over the DNN, with no reliable advantage under DP. Domain-aware aggregation gave no gain over plain FedAvg.
 * **Gradient boosting** is far ahead (F1 0.89) but has no privacy; federated GBT reaches 0.77, also without a privacy guarantee.
-* **Differential privacy**: with the paper's clip of 1e-4 the model cannot learn (SGD); with clip 1.0 it learns, but recall stalls near 0.52 whatever the privacy budget (epsilon 0.43 to 24.5), so privacy noise is not the bottleneck.
 * **We did not beat the paper under privacy at epsilon 0.44**, under either protocol. The paper's 93.2 % comes from a test set the audit could not reconstruct from public data, so the numbers are not directly comparable.
 * The `paper` protocol is only a *balanced-leak imitation* (SMOTE before the split, ~50 % attack test set). It shows how an easy test set inflates scores (same recipe: F1 0.90 vs 0.64), but it is **not** the authors' actual test set.
+
+Corrections to things we stated earlier are collected in [`our_work/baseline_2023/README.md`](our_work/baseline_2023/README.md) section 8.
 
 ### To do
 
 | # | Task | Why |
 |---|---|---|
-| 1 | Run `kaggle/07_baseline_2023.ipynb` (full settings) and add it to the comparison | The 2023 paper is the best-specified federated baseline |
-| 2 | Investigate the recall plateau (~0.52) under DP: learning rate, clip, class-weight strength, more rounds | Where a real private improvement is most likely |
-| 3 | Run longer federated training (more rounds) | Current runs use 10 rounds x 3 epochs and may be under-trained |
-| 4 | Match the authors' stated settings (100 local epochs, 2 clients, noise 0.5) as an explicit "match" run | The audit's step 2 |
-| 5 | Ask the authors for `clean_wustl1111.csv` and the preprocessing details | Needed to reproduce their test set |
-| 6 | Re-check ECU-IoHT label counts (the 2023 paper says 87,754 *normal*, our Stage 1 recorded the opposite) and decide whether to un-park it | Could unlock a second dataset |
-| 7 | Privacy for gradient boosting; add noise to the MoE routing descriptors as the design requires | Currently not private / not implemented |
-| 8 | Update the audit deck's results slide with the 3-seed numbers | It still shows early 1-2 repeat results |
-| 9 | Update `streamlit_app/` (Benchmark Arena, FL & Privacy Lab) and `docs/` with the agreed numbers | Deliberately postponed until results are settled |
+| 1 | Improve **Spoofing** detection, centrally and under DP (per-attack-type loss weights, features, a separate detector) | Every model catches ~99 % of Data Alteration and 31-50 % of Spoofing (about 1 % under DP); this, not the privacy budget, limits recall |
+| 2 | Longer federated training (more rounds) for the `paper_2025` / `moe` runs | They use 10 rounds x 3 epochs and may be under-trained |
+| 3 | Match the authors' stated 2025 settings (100 local epochs, 2 clients, noise 0.5) as an explicit "match" run | The audit's step 2 |
+| 4 | Ask the authors for `clean_wustl1111.csv` (2025), and for `clean_wustl.csv` and the 10-/5-client files (2023) | Needed to reproduce their test sets exactly |
+| 5 | Re-check ECU-IoHT label counts (the 2023 paper says 87,754 *normal*, our Stage 1 recorded the opposite) and decide whether to un-park it | Could unlock a second dataset |
+| 6 | Privacy for gradient boosting; add noise to the MoE routing descriptors as the design requires | Currently not private / not implemented |
+| 7 | Update the audit deck's results slide with the 3-seed numbers and the corrections | It still shows early 1-2 repeat results |
+| 8 | Update `streamlit_app/` (Benchmark Arena, FL & Privacy Lab) and `docs/01-03` with the agreed numbers | Deliberately postponed until results are settled |
 
 ## What's been done so far
 
@@ -87,6 +94,7 @@ The original replication lives in one notebook, `our_work/notebooks/00_original_
 - [`docs/01-preprocessing-methodology.md`](docs/01-preprocessing-methodology.md) — Stage 1
 - [`docs/02-model-building-methodology.md`](docs/02-model-building-methodology.md) — Stage 2
 - [`docs/03-federated-learning-and-privacy-methodology.md`](docs/03-federated-learning-and-privacy-methodology.md) — Stages 3–4
+- [`docs/04-baseline-2023-methodology.md`](docs/04-baseline-2023-methodology.md) — the 2023 baseline, its pre-registered evaluation, the DP per-attack finding (written later, not part of the original Stage 1-4 task log)
 
 Each includes a task log attributing the work per stage between the two of us (Sonpon Ye-shua Chief and Edem Doe Lawson).
 
@@ -169,9 +177,11 @@ Honest protocol (real test set, 12.5 % attacks), **mean over 3 seeds**, validati
 | Federated MoE + DP (noise 1.5, clip 1.0) | 0.935 | 0.943 | 0.516 | 0.667 | 0.815 | 1.92 |
 | Federated DNN + DP (epsilon-matched) | 0.934 | 0.922 | 0.514 | 0.660 | 0.812 | 0.43 |
 | Federated MoE + DP (epsilon-matched) | 0.929 | 0.910 | 0.484 | 0.632 | 0.796 | 0.43 |
-| 2023 DNN-FL reconstruction (5/10/15 clients) | *pending: Kaggle notebook 07* | | | | | - |
+| 2023 DNN, central (step 7) | 0.930 | 0.718 | 0.725 | 0.721 | 0.841 | - |
+| 2023 DNN, federated, 5 local epochs (pre-registered headline)* | 0.916 | 0.650 | 0.733 | 0.687 | 0.819 | - |
+| 2023 DNN, federated, 1 local epoch (the authors' setting)* | 0.928 | 0.737 | 0.665 | 0.698 | 0.828 | - |
 
-All DP rows use delta = 1e-4. Epsilon is accumulated per client over 10 rounds x 3 local epochs.
+All DP rows use delta = 1e-4. Epsilon is accumulated per client over 10 rounds x 3 local epochs. *The two federated 2023 rows are the mean of 9 runs (15, 10 and 5 clients x 3 seeds), primary model (best-validation-AUC round); the other federated rows use 3 clients. Spoofing recall (central / federated / DP): 0.43 / 0.31-0.46 / about 0.01. Detail: `our_work/baseline_2023/results/step9_report.md`.
 
 ## Stages implemented in the notebook
 
@@ -198,7 +208,7 @@ Three approaches share the same data, split and building blocks (`our_work/stage
 
 - [`our_work/paper_2025/`](our_work/paper_2025/README.md) - improves the 2025 paper's own models and pipeline (optimizer, class weights, threshold tuning, fair DP settings, gradient boosting). No MoE.
 - [`our_work/moe/`](our_work/moe/README.md) - the Mixture-of-Experts model and domain-aware aggregation from `references/MoE-FL_Gateway_Design_Document.docx`, applied to WUSTL.
-- [`our_work/baseline_2023/`](our_work/baseline_2023/README.md) - reconstruction of the 2023 DNN-FL paper.
+- [`our_work/baseline_2023/`](our_work/baseline_2023/README.md) - the 2023 DNN-FL paper rebuilt from the authors' own notebook, trained centrally and federated, and evaluated with a pre-registered protocol (steps 1-9).
 - [`our_work/compare/`](our_work/compare/README.md) merges them; long runs go through [`our_work/kaggle/RUNBOOK.md`](our_work/kaggle/RUNBOOK.md).
 
 Every experiment supports two protocols: `honest` (split first, balance training data only; the one we trust) and `paper` (a balanced-leak imitation, not the authors' real test set).
