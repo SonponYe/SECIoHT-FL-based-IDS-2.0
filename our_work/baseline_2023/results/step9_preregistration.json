@@ -1,0 +1,37 @@
+{
+ "run_id": "20261204-101414",
+ "written_at": "2026-12-04T10:19:29",
+ "written_at_epoch": 1796379569.0915315,
+ "primary_rule": "best_validation_auc_round",
+ "secondary": "final_round_100",
+ "as_published_rule": "final round, threshold 0.5, pooled validation slices",
+ "local_epochs_grid": [
+  1,
+  3,
+  5
+ ],
+ "reference_local_epochs": 1,
+ "chosen_local_epochs": 5,
+ "selection_table": [
+  {
+   "local_epochs": 1,
+   "runs": 9,
+   "mean_val_auc_primary": 0.9246494007969674,
+   "mean_val_auc_final_round": 0.9162635395824363
+  },
+  {
+   "local_epochs": 3,
+   "runs": 9,
+   "mean_val_auc_primary": 0.9316011004736215,
+   "mean_val_auc_final_round": 0.9163995422080389
+  },
+  {
+   "local_epochs": 5,
+   "runs": 9,
+   "mean_val_auc_primary": 0.9320749330935677,
+   "mean_val_auc_final_round": 0.9172870549772476
+  }
+ ],
+ "sha256_of_md": "45db25805dcd8d879e7599f384f1cc666dfe701cc2a617c5fafae1c56eafcc9b",
+ "test_scored_before_this": false
+}
