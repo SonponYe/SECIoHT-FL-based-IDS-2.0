@@ -12,20 +12,21 @@ our_work/
     s5_privacy/                   engine.py (Opacus wiring)  dp_settings.py (the DP grid)
     s6_evaluation/                metrics.py  reporting.py  summary.py
 
-  baseline_2023/                  APPROACH: reconstruct the 2023 DNN-FL paper (own preprocessing, model, loss, aggregation)
+  baseline_2023/                  APPROACH: rebuild the 2023 DNN-FL paper from the authors' own notebook (own data pipeline, model, federated loop,
+                                  evaluation; uses stages/ only for metrics and reporting). Steps 1-9: pipeline.py fl2023.py fedtrain.py evaluate.py
   paper_2025/                     APPROACH: improve the 2025 paper's own models (optimizer, threshold, DP, gradient boosting)
   moe/                            APPROACH: Mixture-of-Experts + domain-aware aggregation (model.py, aggregation.py)
-    each has:  run.py  README.md  results/ (results.jsonl, timing.jsonl, summary.csv)
+    each has:  README.md  results/   (paper_2025 and moe: a thin run.py calling stages/; baseline_2023: the step modules above, its old run.py is superseded)
 
   compare/                        merges all approaches into final_comparison.md / .csv
   notebooks/                      00_original_replication.ipynb (the class notebook, Stages 1-6)
                                   01_pipeline.ipynb  (calls the stage blocks in order; edit nothing here)
+                                  02-05: the 2023 baseline - data pipeline, central DNN, federated training, evaluation (they only display logged results)
   kaggle/                         ready-made Kaggle notebooks + runbook for long runs
   data/                           WUSTL-EHMS-2020 CSV (tracked)
-  archive/                        old exploratory runs (kept, not part of the pipeline)
 ```
 
-(`references/` at the repo root holds the papers, the audit deck and the design document; PDFs are not committed.)
+(Two local working folders are **not part of the repository**: `references/` at the repo root (the two papers, the replication-audit deck, the MoE design document, the authors' 2023 notebook) and `our_work/archive/` (the first exploratory MoE/DP runs, superseded by `moe/` and `paper_2025/`). Documents cite files in `references/`; they exist on the authors' machines only.)
 
 ## The pipeline, in order
 
@@ -62,7 +63,11 @@ pip install torch scikit-learn pandas numpy imbalanced-learn scipy opacus
 
 python -m paper_2025.run   --stage optim --protocol honest --seeds 0 1 2
 python -m moe.run          --stage central --protocol honest --seeds 0 1 2
-python -m baseline_2023.run --stage all --clients 5 10 15 --seeds 0 1 2
+python -m baseline_2023.audit.check_pipeline  # 2023 baseline: data pipeline checks (steps 1-6)
+python -m baseline_2023.fl2023                 # step 7: central DNN        -> baseline_2023/results/
+python -m baseline_2023.fedtrain               # step 8: federated training
+python -m baseline_2023.evaluate               # step 9: pre-register, then score the test set once per run
+python -m paper_2025.per_attack_dp             # per-attack-type recall of the DP runs (about 13 minutes)
 python -m compare.compare                      # builds compare/final_comparison.md
 ```
 
