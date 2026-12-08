@@ -202,6 +202,16 @@ def main():
     n_cut = {p: sum(r["cut_start"] for r in bursts(cat, make_protocol(p, clean.y)["test"], "Spoofing")) for p in BLOCK_PROTOCOLS}
     n_all = {p: len(bursts(cat, make_protocol(p, clean.y)["test"], "Spoofing")) for p in BLOCK_PROTOCOLS}
     L += ["Spoofing bursts in the test blocks / of which cut at the block start: " + ", ".join(f"{p}: {n_all[p]} / {n_cut[p]}" for p in BLOCK_PROTOCOLS) + ".", ""]
+    far5 = dfa[dfa.rate == 0.05].groupby(["config", "dp"]).test_far.mean()
+    L += ["### How to read Part B", "",
+          "* **\"Detected at all\" is inflated by false alarms.** A burst is about 24 rows long; if each row were flagged independently with the realised test false-alarm rate f, "
+          "at least one row of a 24-row burst would be flagged with probability 1-(1-f)^24. At the 5 % budget the realised rates are "
+          + ", ".join(f"{c} {name(d)}: {far5[(c, d)]:.3f} (-> {1 - (1 - far5[(c, d)]) ** 24:.2f})" for c in CONFIGS for d in (False, True))
+          + ". Flags are not independent, so this is only an order of magnitude, but it means a high \"detected at all\" for `net` is no evidence of detection; "
+          "the recall-by-position columns, compared with the false-alarm rate, are the informative ones.",
+          "* **Pre-registered O1/O2 outcome.** The budget transfers from validation to test blocks well for `c40_blocks` but not for `c10_blocks` / `c20_blocks`: the realised test "
+          "false-alarm rate is above twice the 5 % target for `net+W10` there (see Part A), i.e. scores drift between validation and test blocks. O2 is therefore **not met**, "
+          "and it would also fail on recall alone (`c40_blocks` Spoofing recall at 5 % is below 0.30).", ""]
     (RESULTS / "summary.md").write_text("\n".join(L), encoding="utf8")
     print("\n".join(L))
 
