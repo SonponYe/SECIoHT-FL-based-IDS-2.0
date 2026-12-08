@@ -1,0 +1,99 @@
+{
+ "rule": "non-identifier, DNN spoof AUC >= 0.7 under c10, c20 and c40; the top 4 by mean, plus `net` if it qualifies (the pre-registered text says both; running both resolves the inconsistency)",
+ "table": [
+  {
+   "config": "W10",
+   "c10_blocks": 0.8079,
+   "c20_blocks": 0.7883,
+   "c40_blocks": 0.7884,
+   "mean_over_blocks": 0.7949
+  },
+  {
+   "config": "W25",
+   "c10_blocks": 0.787,
+   "c20_blocks": 0.7773,
+   "c40_blocks": 0.7614,
+   "mean_over_blocks": 0.7752
+  },
+  {
+   "config": "W5",
+   "c10_blocks": 0.7557,
+   "c20_blocks": 0.7955,
+   "c40_blocks": 0.7953,
+   "mean_over_blocks": 0.7821
+  },
+  {
+   "config": "net",
+   "c10_blocks": 0.7073,
+   "c20_blocks": 0.7106,
+   "c40_blocks": 0.728,
+   "mean_over_blocks": 0.7153
+  },
+  {
+   "config": "net+W10",
+   "c10_blocks": 0.8412,
+   "c20_blocks": 0.8006,
+   "c40_blocks": 0.8174,
+   "mean_over_blocks": 0.8197
+  },
+  {
+   "config": "net+W25",
+   "c10_blocks": 0.7989,
+   "c20_blocks": 0.8031,
+   "c40_blocks": 0.7858,
+   "mean_over_blocks": 0.7959
+  },
+  {
+   "config": "net+W5",
+   "c10_blocks": 0.7748,
+   "c20_blocks": 0.7996,
+   "c40_blocks": 0.8075,
+   "mean_over_blocks": 0.794
+  },
+  {
+   "config": "x34",
+   "c10_blocks": 0.5916,
+   "c20_blocks": 0.6347,
+   "c40_blocks": 0.6116,
+   "mean_over_blocks": 0.6126
+  },
+  {
+   "config": "x34+W10",
+   "c10_blocks": 0.7071,
+   "c20_blocks": 0.729,
+   "c40_blocks": 0.7727,
+   "mean_over_blocks": 0.7363
+  },
+  {
+   "config": "x34+W25",
+   "c10_blocks": 0.7152,
+   "c20_blocks": 0.6936,
+   "c40_blocks": 0.7488,
+   "mean_over_blocks": 0.7192
+  },
+  {
+   "config": "x34+W5",
+   "c10_blocks": 0.6875,
+   "c20_blocks": 0.742,
+   "c40_blocks": 0.7653,
+   "mean_over_blocks": 0.7316
+  }
+ ],
+ "qualifying": [
+  "net+W10",
+  "net+W25",
+  "W10",
+  "net+W5",
+  "W5",
+  "W25",
+  "x34+W10",
+  "net"
+ ],
+ "candidates": [
+  "net+W10",
+  "net+W25",
+  "W10",
+  "net+W5",
+  "net"
+ ]
+}
