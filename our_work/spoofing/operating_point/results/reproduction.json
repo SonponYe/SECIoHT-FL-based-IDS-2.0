@@ -1,0 +1,799 @@
+{
+ "prereg_sha256": "f2d38e824064cf87fddd2ff8c0a4976fd49eae2d5d030f57e33a2485e79d4456",
+ "jobs": 36,
+ "identical_to_logged_dp_jsonl": 36,
+ "rows": [
+  {
+   "config": "net",
+   "protocol": "c10_blocks",
+   "seed": 2,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.18,
+    "tp": 230,
+    "tn": 2769,
+    "fp": 68,
+    "fn": 196
+   },
+   "logged": {
+    "tp": 230,
+    "tn": 2769,
+    "fp": 68,
+    "fn": 196,
+    "thr": 0.18
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c10_blocks",
+   "seed": 0,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.19,
+    "tp": 230,
+    "tn": 2771,
+    "fp": 66,
+    "fn": 196
+   },
+   "logged": {
+    "tp": 230,
+    "tn": 2771,
+    "fp": 66,
+    "fn": 196,
+    "thr": 0.19
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c10_blocks",
+   "seed": 1,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.11,
+    "tp": 230,
+    "tn": 2768,
+    "fp": 69,
+    "fn": 196
+   },
+   "logged": {
+    "tp": 230,
+    "tn": 2768,
+    "fp": 69,
+    "fn": 196,
+    "thr": 0.11
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c20_blocks",
+   "seed": 1,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.9600000000000001,
+    "tp": 160,
+    "tn": 2865,
+    "fp": 8,
+    "fn": 230
+   },
+   "logged": {
+    "tp": 160,
+    "tn": 2865,
+    "fp": 8,
+    "fn": 230,
+    "thr": 0.9600000000000001
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c20_blocks",
+   "seed": 0,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.4,
+    "tp": 161,
+    "tn": 2831,
+    "fp": 42,
+    "fn": 229
+   },
+   "logged": {
+    "tp": 161,
+    "tn": 2831,
+    "fp": 42,
+    "fn": 229,
+    "thr": 0.4
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c20_blocks",
+   "seed": 2,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.63,
+    "tp": 161,
+    "tn": 2830,
+    "fp": 43,
+    "fn": 229
+   },
+   "logged": {
+    "tp": 161,
+    "tn": 2830,
+    "fp": 43,
+    "fn": 229,
+    "thr": 0.63
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c40_blocks",
+   "seed": 1,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4331000982737589,
+   "now": {
+    "thr": 0.92,
+    "tp": 188,
+    "tn": 2827,
+    "fp": 11,
+    "fn": 237
+   },
+   "logged": {
+    "tp": 188,
+    "tn": 2827,
+    "fp": 11,
+    "fn": 237,
+    "thr": 0.92
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c40_blocks",
+   "seed": 0,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4331000982737589,
+   "now": {
+    "thr": 0.8300000000000001,
+    "tp": 187,
+    "tn": 2828,
+    "fp": 10,
+    "fn": 238
+   },
+   "logged": {
+    "tp": 187,
+    "tn": 2828,
+    "fp": 10,
+    "fn": 238,
+    "thr": 0.8300000000000001
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c40_blocks",
+   "seed": 2,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4331000982737589,
+   "now": {
+    "thr": 0.93,
+    "tp": 188,
+    "tn": 2825,
+    "fp": 13,
+    "fn": 237
+   },
+   "logged": {
+    "tp": 188,
+    "tn": 2825,
+    "fp": 13,
+    "fn": 237,
+    "thr": 0.93
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c10_blocks",
+   "seed": 0,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.08,
+    "tp": 271,
+    "tn": 2593,
+    "fp": 244,
+    "fn": 155
+   },
+   "logged": {
+    "tp": 271,
+    "tn": 2593,
+    "fp": 244,
+    "fn": 155,
+    "thr": 0.08
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c10_blocks",
+   "seed": 1,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.09000000000000001,
+    "tp": 248,
+    "tn": 2594,
+    "fp": 243,
+    "fn": 178
+   },
+   "logged": {
+    "tp": 248,
+    "tn": 2594,
+    "fp": 243,
+    "fn": 178,
+    "thr": 0.09000000000000001
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c10_blocks",
+   "seed": 2,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.08,
+    "tp": 273,
+    "tn": 2629,
+    "fp": 208,
+    "fn": 153
+   },
+   "logged": {
+    "tp": 273,
+    "tn": 2629,
+    "fp": 208,
+    "fn": 153,
+    "thr": 0.08
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c20_blocks",
+   "seed": 1,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.09000000000000001,
+    "tp": 182,
+    "tn": 2693,
+    "fp": 180,
+    "fn": 208
+   },
+   "logged": {
+    "tp": 182,
+    "tn": 2693,
+    "fp": 180,
+    "fn": 208,
+    "thr": 0.09000000000000001
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c20_blocks",
+   "seed": 0,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.11,
+    "tp": 178,
+    "tn": 2758,
+    "fp": 115,
+    "fn": 212
+   },
+   "logged": {
+    "tp": 178,
+    "tn": 2758,
+    "fp": 115,
+    "fn": 212,
+    "thr": 0.11
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c20_blocks",
+   "seed": 2,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4326820886365758,
+   "now": {
+    "thr": 0.11,
+    "tp": 177,
+    "tn": 2768,
+    "fp": 105,
+    "fn": 213
+   },
+   "logged": {
+    "tp": 177,
+    "tn": 2768,
+    "fp": 105,
+    "fn": 213,
+    "thr": 0.11
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c40_blocks",
+   "seed": 1,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4331000982737589,
+   "now": {
+    "thr": 0.08,
+    "tp": 231,
+    "tn": 2667,
+    "fp": 171,
+    "fn": 194
+   },
+   "logged": {
+    "tp": 231,
+    "tn": 2667,
+    "fp": 171,
+    "fn": 194,
+    "thr": 0.08
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c40_blocks",
+   "seed": 0,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4331000982737589,
+   "now": {
+    "thr": 0.06,
+    "tp": 214,
+    "tn": 2751,
+    "fp": 87,
+    "fn": 211
+   },
+   "logged": {
+    "tp": 214,
+    "tn": 2751,
+    "fp": 87,
+    "fn": 211,
+    "thr": 0.06
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c40_blocks",
+   "seed": 2,
+   "dp": true,
+   "same_as_logged": true,
+   "eps": 0.4331000982737589,
+   "now": {
+    "thr": 0.07,
+    "tp": 265,
+    "tn": 2625,
+    "fp": 213,
+    "fn": 160
+   },
+   "logged": {
+    "tp": 265,
+    "tn": 2625,
+    "fp": 213,
+    "fn": 160,
+    "thr": 0.07
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c10_blocks",
+   "seed": 0,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.67,
+    "tp": 229,
+    "tn": 2784,
+    "fp": 53,
+    "fn": 197
+   },
+   "logged": {
+    "tp": 229,
+    "tn": 2784,
+    "fp": 53,
+    "fn": 197,
+    "thr": 0.67
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c10_blocks",
+   "seed": 1,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.62,
+    "tp": 229,
+    "tn": 2789,
+    "fp": 48,
+    "fn": 197
+   },
+   "logged": {
+    "tp": 229,
+    "tn": 2789,
+    "fp": 48,
+    "fn": 197,
+    "thr": 0.62
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c10_blocks",
+   "seed": 2,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.65,
+    "tp": 229,
+    "tn": 2784,
+    "fp": 53,
+    "fn": 197
+   },
+   "logged": {
+    "tp": 229,
+    "tn": 2784,
+    "fp": 53,
+    "fn": 197,
+    "thr": 0.65
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c20_blocks",
+   "seed": 0,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.76,
+    "tp": 160,
+    "tn": 2841,
+    "fp": 32,
+    "fn": 230
+   },
+   "logged": {
+    "tp": 160,
+    "tn": 2841,
+    "fp": 32,
+    "fn": 230,
+    "thr": 0.76
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c20_blocks",
+   "seed": 1,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.62,
+    "tp": 160,
+    "tn": 2840,
+    "fp": 33,
+    "fn": 230
+   },
+   "logged": {
+    "tp": 160,
+    "tn": 2840,
+    "fp": 33,
+    "fn": 230,
+    "thr": 0.62
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c20_blocks",
+   "seed": 2,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.75,
+    "tp": 160,
+    "tn": 2842,
+    "fp": 31,
+    "fn": 230
+   },
+   "logged": {
+    "tp": 160,
+    "tn": 2842,
+    "fp": 31,
+    "fn": 230,
+    "thr": 0.75
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c40_blocks",
+   "seed": 0,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.93,
+    "tp": 188,
+    "tn": 2833,
+    "fp": 5,
+    "fn": 237
+   },
+   "logged": {
+    "tp": 188,
+    "tn": 2833,
+    "fp": 5,
+    "fn": 237,
+    "thr": 0.93
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c40_blocks",
+   "seed": 1,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.92,
+    "tp": 188,
+    "tn": 2833,
+    "fp": 5,
+    "fn": 237
+   },
+   "logged": {
+    "tp": 188,
+    "tn": 2833,
+    "fp": 5,
+    "fn": 237,
+    "thr": 0.92
+   }
+  },
+  {
+   "config": "net",
+   "protocol": "c40_blocks",
+   "seed": 2,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.93,
+    "tp": 188,
+    "tn": 2833,
+    "fp": 5,
+    "fn": 237
+   },
+   "logged": {
+    "tp": 188,
+    "tn": 2833,
+    "fp": 5,
+    "fn": 237,
+    "thr": 0.93
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c10_blocks",
+   "seed": 0,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.66,
+    "tp": 316,
+    "tn": 2526,
+    "fp": 311,
+    "fn": 110
+   },
+   "logged": {
+    "tp": 316,
+    "tn": 2526,
+    "fp": 311,
+    "fn": 110,
+    "thr": 0.66
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c10_blocks",
+   "seed": 1,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.7000000000000001,
+    "tp": 318,
+    "tn": 2539,
+    "fp": 298,
+    "fn": 108
+   },
+   "logged": {
+    "tp": 318,
+    "tn": 2539,
+    "fp": 298,
+    "fn": 108,
+    "thr": 0.7000000000000001
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c10_blocks",
+   "seed": 2,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.67,
+    "tp": 320,
+    "tn": 2507,
+    "fp": 330,
+    "fn": 106
+   },
+   "logged": {
+    "tp": 320,
+    "tn": 2507,
+    "fp": 330,
+    "fn": 106,
+    "thr": 0.67
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c20_blocks",
+   "seed": 0,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.8,
+    "tp": 211,
+    "tn": 2716,
+    "fp": 157,
+    "fn": 179
+   },
+   "logged": {
+    "tp": 211,
+    "tn": 2716,
+    "fp": 157,
+    "fn": 179,
+    "thr": 0.8
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c20_blocks",
+   "seed": 1,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.88,
+    "tp": 185,
+    "tn": 2790,
+    "fp": 83,
+    "fn": 205
+   },
+   "logged": {
+    "tp": 185,
+    "tn": 2790,
+    "fp": 83,
+    "fn": 205,
+    "thr": 0.88
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c20_blocks",
+   "seed": 2,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.88,
+    "tp": 171,
+    "tn": 2812,
+    "fp": 61,
+    "fn": 219
+   },
+   "logged": {
+    "tp": 171,
+    "tn": 2812,
+    "fp": 61,
+    "fn": 219,
+    "thr": 0.88
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c40_blocks",
+   "seed": 0,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.79,
+    "tp": 256,
+    "tn": 2684,
+    "fp": 154,
+    "fn": 169
+   },
+   "logged": {
+    "tp": 256,
+    "tn": 2684,
+    "fp": 154,
+    "fn": 169,
+    "thr": 0.79
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c40_blocks",
+   "seed": 1,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.8,
+    "tp": 266,
+    "tn": 2682,
+    "fp": 156,
+    "fn": 159
+   },
+   "logged": {
+    "tp": 266,
+    "tn": 2682,
+    "fp": 156,
+    "fn": 159,
+    "thr": 0.8
+   }
+  },
+  {
+   "config": "net+W10",
+   "protocol": "c40_blocks",
+   "seed": 2,
+   "dp": false,
+   "same_as_logged": true,
+   "eps": null,
+   "now": {
+    "thr": 0.8200000000000001,
+    "tp": 263,
+    "tn": 2683,
+    "fp": 155,
+    "fn": 162
+   },
+   "logged": {
+    "tp": 263,
+    "tn": 2683,
+    "fp": 155,
+    "fn": 162,
+    "thr": 0.8200000000000001
+   }
+  }
+ ]
+}
