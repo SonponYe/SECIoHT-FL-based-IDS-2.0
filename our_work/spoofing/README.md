@@ -15,3 +15,7 @@ A verification study, not an improvement attempt. Question: gradient boosting ca
 Run from `our_work/`: `python -m spoofing.check_study`, `python -m spoofing.run_study`, `python -m spoofing.descriptive`, `python -m spoofing.report`.
 
 Read `results/summary.md` for the numbers. Headline: Spoofing-vs-normal AUC falls from 0.98 (GBT) / 0.89 (DNN) on the random split to 0.49-0.63 under every time or block split, while Data Alteration stays at 0.99-1.00 under all of them.
+
+## followup/
+
+Second study (block splits as the primary evaluation): the network-feature signal, past-window features, identifier flags, and the DP step. Pre-registration: `followup/PREREGISTRATION.md`; numbers: `followup/results/summary.md`. Run from `our_work/`: `python -m spoofing.followup.check_followup`, `run_followup`, `importance`, `dp_run`, `report_followup`.
