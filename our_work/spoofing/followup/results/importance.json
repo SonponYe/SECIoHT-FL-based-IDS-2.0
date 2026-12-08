@@ -1,0 +1,589 @@
+{
+ "prereg_sha256": "ff1776a0c366f0377c12764ca721cc5ed5f65f1badd6955f515370c0aa7be1c7",
+ "repeats": 10,
+ "groups": {
+  "bytes_load": [
+   "SrcBytes",
+   "DstBytes",
+   "TotBytes",
+   "SrcLoad",
+   "DstLoad",
+   "Load",
+   "Rate"
+  ],
+  "packet_size": [
+   "sMaxPktSz",
+   "dMaxPktSz",
+   "sMinPktSz",
+   "dMinPktSz",
+   "TotPkts"
+  ],
+  "timing": [
+   "SIntPkt",
+   "DIntPkt",
+   "SIntPktAct",
+   "DIntPktAct",
+   "SrcJitter",
+   "DstJitter",
+   "SrcGap",
+   "DstGap",
+   "Dur"
+  ],
+  "loss": [
+   "Loss",
+   "pLoss",
+   "pSrcLoss",
+   "pDstLoss"
+  ],
+  "other": [
+   "Dport",
+   "Trans"
+  ]
+ },
+ "protocols": {
+  "c10_blocks": {
+   "test_rows": 3036,
+   "base_auc": 0.7484417150964551,
+   "single": {
+    "Dport": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstBytes": {
+     "mean": 0.00034221158666078997,
+     "std": 0.0005664738810526403
+    },
+    "SrcLoad": {
+     "mean": 0.01230358702217459,
+     "std": 0.006152000364360649
+    },
+    "DstLoad": {
+     "mean": 0.0047141771600334725,
+     "std": 0.001472708753899676
+    },
+    "SrcGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SIntPkt": {
+     "mean": 0.02357469405540207,
+     "std": 0.00659462985702898
+    },
+    "DIntPkt": {
+     "mean": 0.08038704272153853,
+     "std": 0.015029480346647462
+    },
+    "SIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcJitter": {
+     "mean": 0.04784488179352875,
+     "std": 0.014223874720881277
+    },
+    "DstJitter": {
+     "mean": 0.118807821270611,
+     "std": 0.017045407397876595
+    },
+    "sMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "sMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Dur": {
+     "mean": 0.025225705545705225,
+     "std": 0.00783473514566623
+    },
+    "Trans": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotPkts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Load": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pSrcLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pDstLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Rate": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "group": {
+    "bytes_load": {
+     "mean": 0.0046048005271333015,
+     "std": 0.0059085286217501806
+    },
+    "packet_size": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "timing": {
+     "mean": 0.2338647768273868,
+     "std": 0.02812343998709863
+    },
+    "loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "other": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  },
+  "c20_blocks": {
+   "test_rows": 3103,
+   "base_auc": 0.7353962681033309,
+   "single": {
+    "Dport": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcBytes": {
+     "mean": 0.0012550129390578423,
+     "std": 0.0015390150971591869
+    },
+    "DstBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcLoad": {
+     "mean": 0.017432996867386065,
+     "std": 0.008815929235195108
+    },
+    "DstLoad": {
+     "mean": -0.0032607938982126884,
+     "std": 0.0021511185944657688
+    },
+    "SrcGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SIntPkt": {
+     "mean": 0.018307404773074732,
+     "std": 0.008252802129885193
+    },
+    "DIntPkt": {
+     "mean": 0.04413020778159479,
+     "std": 0.013327877943477005
+    },
+    "SIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcJitter": {
+     "mean": 0.04748278575644308,
+     "std": 0.012532487550797531
+    },
+    "DstJitter": {
+     "mean": 0.1395282162260325,
+     "std": 0.018142155279629556
+    },
+    "sMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "sMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Dur": {
+     "mean": 0.02284333903358108,
+     "std": 0.008635559512518654
+    },
+    "Trans": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotPkts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Load": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pSrcLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pDstLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Rate": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "group": {
+    "bytes_load": {
+     "mean": 0.02023880506666269,
+     "std": 0.008482310166617098
+    },
+    "packet_size": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "timing": {
+     "mean": 0.21260264229180229,
+     "std": 0.02270086642778304
+    },
+    "loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "other": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  },
+  "c40_blocks": {
+   "test_rows": 3077,
+   "base_auc": 0.7323509985522245,
+   "single": {
+    "Dport": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstBytes": {
+     "mean": 1.3268817394385124e-05,
+     "std": 0.0
+    },
+    "SrcLoad": {
+     "mean": 0.03147333999722825,
+     "std": 0.006616401984435467
+    },
+    "DstLoad": {
+     "mean": 7.2978495668896136e-06,
+     "std": 0.0010455146563103628
+    },
+    "SrcGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SIntPkt": {
+     "mean": 0.015687354227297733,
+     "std": 0.008802969872206023
+    },
+    "DIntPkt": {
+     "mean": 0.06809505485918829,
+     "std": 0.021608858182928254
+    },
+    "SIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcJitter": {
+     "mean": 0.04421015152989457,
+     "std": 0.006927822810285383
+    },
+    "DstJitter": {
+     "mean": 0.1346636059927876,
+     "std": 0.015900494709851463
+    },
+    "sMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "sMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Dur": {
+     "mean": -0.000506057952297212,
+     "std": 0.00024651560065892987
+    },
+    "Trans": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotPkts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Load": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pSrcLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pDstLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Rate": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "group": {
+    "bytes_load": {
+     "mean": 0.03028003101954637,
+     "std": 0.0039902613971338425
+    },
+    "packet_size": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "timing": {
+     "mean": 0.20600155982320034,
+     "std": 0.019732246368136346
+    },
+    "loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "other": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  },
+  "a_random": {
+   "test_rows": 3053,
+   "base_auc": 0.7502869991161132,
+   "single": {
+    "Dport": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstBytes": {
+     "mean": 0.0019405894222338182,
+     "std": 0.0015677888831797746
+    },
+    "SrcLoad": {
+     "mean": 0.024400207061939027,
+     "std": 0.008967325617074886
+    },
+    "DstLoad": {
+     "mean": 0.0003740672528726674,
+     "std": 0.0011374761960268435
+    },
+    "SrcGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DstGap": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SIntPkt": {
+     "mean": -0.0018082705045901926,
+     "std": 0.0065048389424542784
+    },
+    "DIntPkt": {
+     "mean": 0.10663936360146917,
+     "std": 0.014859159254946205
+    },
+    "SIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "DIntPktAct": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "SrcJitter": {
+     "mean": 0.06355991590749824,
+     "std": 0.009817885591862217
+    },
+    "DstJitter": {
+     "mean": 0.14641321534089516,
+     "std": 0.025773051983889586
+    },
+    "sMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMaxPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "sMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "dMinPktSz": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Dur": {
+     "mean": 0.01834241283502309,
+     "std": 0.010034241078938473
+    },
+    "Trans": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotPkts": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "TotBytes": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Load": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pSrcLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "pDstLoss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "Rate": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "group": {
+    "bytes_load": {
+     "mean": 0.02655824673472481,
+     "std": 0.006469277107567744
+    },
+    "packet_size": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "timing": {
+     "mean": 0.23509330112369842,
+     "std": 0.02071969334578119
+    },
+    "loss": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "other": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   }
+  }
+ }
+}
